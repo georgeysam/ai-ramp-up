@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Ramp-Up Plan — George Sam</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #1a1d27;
+      --surface2: #22263a;
+      --border: #2e3350;
+      --accent: #7c6af7;
+      --accent2: #5eead4;
+      --accent3: #f59e0b;
+      --text: #e2e8f0;
+      --muted: #8892a4;
+      --week1: #7c6af7;
+      --week2: #5eead4;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #1a1d27 0%, #0f1117 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 60px 24px 48px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: -80px; left: 50%;
+      transform: translateX(-50%);
+      width: 600px; height: 300px;
+      background: radial-gradient(ellipse, rgba(124,106,247,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(124,106,247,0.15);
+      border: 1px solid rgba(124,106,247,0.4);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    header h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      background: linear-gradient(135deg, #e2e8f0, #7c6af7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 12px;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 560px;
+      margin: 0 auto 24px;
+    }
+
+    .header-meta {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .meta-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .meta-chip span { color: var(--text); font-weight: 600; }
+
+    /* Layout */
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 48px 24px;
+    }
+
+    /* Section headers */
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .section-header h2 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .section-divider {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* Week label */
+    .week-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .week-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .week-pill.w1 { background: rgba(124,106,247,0.15); color: var(--week1); border: 1px solid rgba(124,106,247,0.3); }
+    .week-pill.w2 { background: rgba(94,234,212,0.1); color: var(--week2); border: 1px solid rgba(94,234,212,0.3); }
+
+    .week-subtitle { color: var(--muted); font-size: 14px; }
+
+    /* Day cards grid */
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+
+    .day-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      transition: border-color 0.2s, transform 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .day-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .day-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      border-radius: var(--radius) var(--radius) 0 0;
+    }
+
+    .day-card.w1::before { background: linear-gradient(90deg, var(--week1), #a78bfa); }
+    .day-card.w2::before { background: linear-gradient(90deg, var(--week2), #67e8f9); }
+
+    .day-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .day-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .day-goal {
+      font-size: 12px;
+      color: var(--muted);
+      font-style: italic;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .day-card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .day-card ul li {
+      font-size: 13px;
+      color: #a0aec0;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .day-card ul li::before {
+      content: '→';
+      color: var(--accent);
+      flex-shrink: 0;
+      margin-top: 1px;
+      font-size: 12px;
+    }
+
+    .day-card.w2 ul li::before { color: var(--week2); }
+
+    .build-badge {
+      display: inline-block;
+      margin-top: 14px;
+      background: rgba(124,106,247,0.12);
+      border: 1px solid rgba(124,106,247,0.25);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+
+    .day-card.w2 .build-badge {
+      background: rgba(94,234,212,0.08);
+      border-color: rgba(94,234,212,0.25);
+      color: var(--week2);
+    }
+
+    /* Portfolio table */
+    .portfolio-section { margin-bottom: 48px; }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .portfolio-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      transition: border-color 0.2s;
+    }
+
+    .portfolio-card:hover { border-color: var(--accent); }
+
+    .portfolio-card .p-icon {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+    }
+
+    .portfolio-card h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .portfolio-card p {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .status-planned {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent3);
+      background: rgba(245,158,11,0.1);
+      border: 1px solid rgba(245,158,11,0.25);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    /* Resources */
+    .resources-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 12px;
+      margin-bottom: 48px;
+    }
+
+    .resource-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .resource-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+      margin-top: 5px;
+    }
+
+    .resource-item div h4 {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .resource-item div p {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Callout */
+    .callout {
+      background: rgba(124,106,247,0.08);
+      border: 1px solid rgba(124,106,247,0.25);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin-bottom: 48px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .callout-icon { font-size: 1.3rem; flex-shrink: 0; }
+
+    .callout p {
+      font-size: 14px;
+      color: #c4b5fd;
+      line-height: 1.6;
+    }
+
+    .callout strong { color: var(--text); }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 32px 24px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    footer a { color: var(--accent); text-decoration: none; }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .days-grid { grid-template-columns: 1fr; }
+      .portfolio-grid { grid-template-columns: 1fr; }
+      .resources-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="badge">AI Engineer Roadmap</div>
+  <h1>2-Week AI Ramp-Up Plan</h1>
+  <p>From Senior SWE to AI Engineer — LLM fundamentals, prompting mastery, and a portfolio of AI projects.</p>
+  <div class="header-meta">
+    <div class="meta-chip">Owner: <span>George Sam</span></div>
+    <div class="meta-chip">Start: <span>May 2026</span></div>
+    <div class="meta-chip">Background: <span>10+ yrs SWE · AWS · Python</span></div>
+    <div class="meta-chip">Goal: <span>AI Engineer</span></div>
+  </div>
+</header>
+
+<main>
+
+  <!-- CALLOUT -->
+  <div class="callout">
+    <div class="callout-icon">⚡</div>
+    <p>
+      <strong>Your unfair advantage:</strong> Your AWS, Kubernetes, and deployment background is rare among AI engineers.
+      Most can prompt well but struggle with infra. Lean into that — you can build and ship AI systems end-to-end.
+    </p>
+  </div>
+
+  <!-- WEEK 1 -->
+  <div class="section-header">
+    <h2>Week 1</h2>
+    <div class="section-divider"></div>
+  </div>
+
+  <div class="week-label">
+    <div class="week-pill w1">Week 1</div>
+    <div class="week-subtitle">Understand LLMs + Master Prompting</div>
+  </div>
+
+  <div class="days-grid">
+
+    <div class="day-card w1">
+      <div class="day-tag">Day 1 – 2</div>
+      <h3>How LLMs Actually Work</h3>
+      <div class="day-goal">Goal: Build a mental model, not just surface-level intuition</div>
+      <ul>
+        <li>Karpathy — "Intro to Large Language Models" (1hr)</li>
+        <li>3Blue1Brown — "Attention in transformers" (26min)</li>
+        <li>Concepts: tokenization, embeddings, attention, transformer architecture</li>
+        <li>Next-token prediction, temperature, top-p sampling</li>
+        <li>Run a local model: <code style="background:#0f1117;padding:1px 5px;border-radius:4px;font-size:12px;">ollama run llama3</code></li>
+      </ul>
+      <div class="build-badge">Exercise: Observe token-by-token output</div>
+    </div>
+
+    <div class="day-card w1">
+      <div class="day-tag">Day 3 – 4</div>
+      <h3>Prompting Fundamentals</h3>
+      <div class="day-goal">Goal: Understand production-grade prompt engineering techniques</div>
+      <ul>
+        <li>Zero-shot, few-shot, chain-of-thought (CoT)</li>
+        <li>ReAct (Reasoning + Acting)</li>
+        <li>System prompts vs user prompts</li>
+        <li>Structured output (JSON mode)</li>
+        <li>Prompt injection and defenses</li>
+        <li>Practice with Anthropic Prompt Library</li>
+      </ul>
+      <div class="build-badge">Build: Prompt testing script (5 strategies)</div>
+    </div>
+
+    <div class="day-card w1">
+      <div class="day-tag">Day 5 – 7</div>
+      <h3>Claude API + Tool Use</h3>
+      <div class="day-goal">Goal: Move from prompting to programming with LLMs</div>
+      <ul>
+        <li>Anthropic API: Messages API, tool use, system prompts</li>
+        <li>Prompt caching for cost efficiency</li>
+        <li>Streaming responses</li>
+        <li>Build Smart CLI Assistant in Python</li>
+        <li>Natural language → tool call → shell command</li>
+      </ul>
+      <div class="build-badge">Build: Smart CLI Assistant</div>
+    </div>
+
+  </div>
+
+  <!-- WEEK 2 -->
+  <div class="section-header">
+    <h2>Week 2</h2>
+    <div class="section-divider"></div>
+  </div>
+
+  <div class="week-label">
+    <div class="week-pill w2">Week 2</div>
+    <div class="week-subtitle">Build Portfolio Projects</div>
+  </div>
+
+  <div class="days-grid">
+
+    <div class="day-card w2">
+      <div class="day-tag">Day 8 – 9</div>
+      <h3>RAG — Retrieval-Augmented Generation</h3>
+      <div class="day-goal">Goal: Master the most in-demand AI engineering pattern</div>
+      <ul>
+        <li>Concepts: chunking, embeddings, vector stores</li>
+        <li>Similarity search, context injection</li>
+        <li>Stack: Python + LangChain/LlamaIndex + ChromaDB</li>
+        <li>Ingest your own markdown docs</li>
+        <li>Ask natural language questions against them</li>
+      </ul>
+      <div class="build-badge">Build: Personal Knowledge Base</div>
+    </div>
+
+    <div class="day-card w2">
+      <div class="day-tag">Day 10 – 11</div>
+      <h3>AI Agents</h3>
+      <div class="day-goal">Goal: Understand where the field is heading</div>
+      <ul>
+        <li>Concepts: agent loops, tool use, memory (short vs long-term)</li>
+        <li>Planning and multi-step reasoning (ReAct paper)</li>
+        <li>Anthropic agent docs</li>
+        <li>Stack: Claude API + tool use + Tavily web search</li>
+        <li>Topic → search → read → structured summary</li>
+      </ul>
+      <div class="build-badge">Build: Research Agent</div>
+    </div>
+
+    <div class="day-card w2">
+      <div class="day-tag">Day 12 – 13</div>
+      <h3>Evaluation + Observability</h3>
+      <div class="day-goal">Goal: What separates engineers from prompt hackers</div>
+      <ul>
+        <li>Concepts: LLM-as-judge, evals, hallucination detection</li>
+        <li>Latency + cost tracking</li>
+        <li>Tools: LangSmith or Langfuse, Promptfoo</li>
+        <li>Add eval harness to the RAG project</li>
+        <li>Score retrieval quality + answer accuracy automatically</li>
+      </ul>
+      <div class="build-badge">Build: Eval Harness</div>
+    </div>
+
+    <div class="day-card w2">
+      <div class="day-tag">Day 14</div>
+      <h3>Ship + Publish</h3>
+      <div class="day-goal">Goal: Turn your work into a visible portfolio</div>
+      <ul>
+        <li>Package 3 projects into a clean GitHub repo</li>
+        <li>Write a blog post on one key lesson</li>
+        <li>Deploy one project to Cloud Run (you know GCP)</li>
+        <li>Post on LinkedIn or dev.to</li>
+      </ul>
+      <div class="build-badge">Output: Public AI Portfolio</div>
+    </div>
+
+  </div>
+
+  <!-- PORTFOLIO -->
+  <div class="portfolio-section">
+    <div class="section-header">
+      <h2>Portfolio at End of 2 Weeks</h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="portfolio-grid">
+      <div class="portfolio-card">
+        <div class="p-icon">🖥️</div>
+        <h4>Smart CLI Assistant</h4>
+        <p>Claude API, tool use, streaming, system prompt design — real API-first engineering.</p>
+        <div class="status-planned">Planned</div>
+      </div>
+      <div class="portfolio-card">
+        <div class="p-icon">🧠</div>
+        <h4>Personal Knowledge Base</h4>
+        <p>RAG pipeline with embeddings, vector search, and chunking strategy over your own docs.</p>
+        <div class="status-planned">Planned</div>
+      </div>
+      <div class="portfolio-card">
+        <div class="p-icon">🤖</div>
+        <h4>Research Agent</h4>
+        <p>Multi-step agent with planning, tool use, and web search — demonstrates agentic reasoning.</p>
+        <div class="status-planned">Planned</div>
+      </div>
+      <div class="portfolio-card">
+        <div class="p-icon">📊</div>
+        <h4>Eval Harness</h4>
+        <p>LLM evaluation pipeline — the skill most AI teams are hiring for but few engineers have.</p>
+        <div class="status-planned">Planned</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESOURCES -->
+  <div class="section-header">
+    <h2>Key Resources</h2>
+    <div class="section-divider"></div>
+  </div>
+
+  <div class="resources-grid">
+    <div class="resource-item">
+      <div class="resource-dot"></div>
+      <div>
+        <h4>Anthropic Docs</h4>
+        <p>docs.anthropic.com — Claude API, tool use, prompt caching, streaming</p>
+      </div>
+    </div>
+    <div class="resource-item">
+      <div class="resource-dot"></div>
+      <div>
+        <h4>Karpathy — Intro to LLMs</h4>
+        <p>YouTube (1hr) — best single resource for LLM mental model</p>
+      </div>
+    </div>
+    <div class="resource-item">
+      <div class="resource-dot"></div>
+      <div>
+        <h4>3Blue1Brown — Attention</h4>
+        <p>YouTube (26min) — visual explanation of the transformer attention mechanism</p>
+      </div>
+    </div>
+    <div class="resource-item">
+      <div class="resource-dot"></div>
+      <div>
+        <h4>ReAct Paper</h4>
+        <p>arxiv.org/abs/2210.03629 — foundational paper on agent reasoning patterns</p>
+      </div>
+    </div>
+    <div class="resource-item">
+      <div class="resource-dot"></div>
+      <div>
+        <h4>Simon Willison's Blog</h4>
+        <p>simonwillison.net — best practitioner writing on LLMs in production</p>
+      </div>
+    </div>
+    <div class="resource-item">
+      <div class="resource-dot"></div>
+      <div>
+        <h4>Anthropic Prompt Library</h4>
+        <p>docs.anthropic.com/en/resources/prompt-library — prompting patterns to practice</p>
+      </div>
+    </div>
+    <div class="resource-item">
+      <div class="resource-dot"></div>
+      <div>
+        <h4>Fast.ai Practical Deep Learning</h4>
+        <p>fast.ai — ML math foundations when you're ready to go deeper</p>
+      </div>
+    </div>
+    <div class="resource-item">
+      <div class="resource-dot"></div>
+      <div>
+        <h4>LangChain / LlamaIndex</h4>
+        <p>Framework docs — RAG pipelines, agent tooling, vector store integrations</p>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <p>George Sam · AI Engineer Roadmap · Started May 2026 · <a href="AIRampUp.md">View AIRampUp.md</a></p>
+</footer>
+
+</body>
+</html>
